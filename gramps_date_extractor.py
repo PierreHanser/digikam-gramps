@@ -16,8 +16,11 @@ from gramps.gen.db.utils import make_database
 
 # Veut-on garder les personnes n'ayant aucune date de naissance ou de décès ?
 # (True = on ne garde que les personnes avec au moins une date)
-RETURN_ONLY_DATED_PERSON = True
+# En fait, il vaut mieux un match exact, sans aucunes dates,
+# que de se retrouver avec un match flou sur un nom qui n'a rien à voir.
+RETURN_ONLY_DATED_PERSON = False
 
+DEBUG = False
 
 def get_event_date(db, event_ref) -> str | None:
     """
@@ -98,7 +101,7 @@ def get_dates_versus_name_dict() -> dict:
     return all_personnes
 
 
-def create_gramps_names_list():
+def get_gramps_names_list():
     """
     Fonction publique:
     Retourne une liste de tous les noms de personnes dans la base de données Gramps.
@@ -121,7 +124,7 @@ if __name__ == "__main__":
     for nom_complet, dates in list(personnes.items()):
         print(f"{nom_complet:<45} -> {dates}")
 
-    names = create_gramps_names_list()
+    names = get_gramps_names_list()
     print(f"Il y a {len(names)} noms dans la liste de noms.")
 
     sys.exit(0)
